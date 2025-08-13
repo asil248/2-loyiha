@@ -1,0 +1,75 @@
+<!-- order.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Order</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+   <div class="logo" style="cursor:pointer" onclick="goHome()">Do'kon.uz</div>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Uy</a></li>
+      <li><a href="#" onclick="logout()">Logout</a></li>
+    </ul>
+  </nav>
+
+  <section>
+    <h2>Your Account</h2>
+    <p>Xush kelibsiz, <span id="username"></span>! Bu yerda buyurtmalarni boshqarish mumkin.</p>
+  </section>
+
+  <section>
+    <h2>Sizning buyurtmalaringiz</h2>
+    <div id="orders">
+      <p>Yuklanmoqda...</p>
+    </div>
+  </section>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem("user"));
+    const username = user ? user.name : "Guest";
+    document.getElementById("username").textContent = username;
+
+    function logout() {
+      localStorage.removeItem("user");
+      location.href = "index.html";
+    }
+
+    const ordersContainer = document.getElementById("orders");
+    const allOrders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    if (user) {
+      const userOrders = allOrders.filter(o => o.user === user.email);
+
+      if (userOrders.length > 0) {
+        ordersContainer.innerHTML = "";
+        userOrders.forEach(order => {
+          const div = document.createElement("div");
+          div.className = "card";
+          div.innerHTML = `
+            <h3>${order.product}</h3>
+            <p><strong>Narxi:</strong> ${order.price} so'm</p>
+            <p><strong>Sana:</strong> ${order.time}</p>
+          `;
+          ordersContainer.appendChild(div);
+        });
+      } else {
+        ordersContainer.innerHTML = "<p>Sizda hozircha hech qanday buyurtma yo‘q.</p>";
+      }
+    } else {
+      ordersContainer.innerHTML = "<p>Buyurtmalarni ko‘rish uchun iltimos ro‘yxatdan o‘ting.</p>";
+    }
+  </script>
+  <script>
+  function goHome() {
+    window.location.href = "index.html";
+    window.location.reload(); // Sahifani F5 bosilgandek yangilaydi
+  }
+</script>
+
+</body>
+</html>

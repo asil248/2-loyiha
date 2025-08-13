@@ -1,0 +1,700 @@
+/* style.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: url('https://assets.avtocod.ru/storage/images/avtosalony-min.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  line-height: 1.6;
+}
+
+.navbar {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar .logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #00ffd5;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: white;
+  transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+  color: #00ffd5;
+}
+
+.hero {
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  color: #00ffd5;
+  animation: fadeInDown 1s ease-in-out;
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  color: #eee;
+}
+
+/* Modernized Cards Container */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 40px;
+  overflow-x: auto;
+}
+
+/* Card Styles */
+.card {
+  position: relative;
+  width: 23%;
+  min-width: 260px;
+  background: rgba(255, 255, 255, 0.05); /* semi-transparent */
+  backdrop-filter: blur(10px); /* glassmorphism effect */
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card[data-aos] {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.card[data-aos].aos-animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* Image Styling */
+.card img {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.5s ease;
+
+}
+
+.card:hover img {
+  transform: scale(1.1);
+}
+
+/* Card Content */
+.card-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+}
+
+.card-content h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.card-content .stars {
+  color: gold;
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+.card-content p {
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+  color: #ddd;
+}
+
+.card-content button {
+  align-self: stretch;
+  padding: 12px;
+  background: linear-gradient(135deg, rgba(0,255,195,0.8), rgba(0,181,255,0.8));
+  border: none;
+  border-radius: 8px;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.card-content button:hover {
+  background: linear-gradient(135deg, rgba(0,181,255,0.8), rgba(0,255,195,0.8));
+  transform: scale(1.05);
+}
+
+/* AOS Initialization */
+/* Add `data-aos="fade-up"` attribute to each `.card` in the markup */
+
+
+section {
+  padding: 3rem;
+  background-color: rgba(0, 0, 0, 0.5);
+  /* margin-top: 2rem; */
+}
+
+h1 {
+  margin-bottom: 1rem;
+  color: #00ffd5;
+}
+h2 {
+    margin-bottom: 1rem;
+  color: #00ffd5;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 500px;
+  margin: auto;
+}
+
+form input,
+form textarea {
+  padding: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+form button {
+  background: #00ffd5;
+  color: black;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+form button:hover {
+  background: #00c0aa;
+}
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.8);
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+
+#product-detail .card img {
+  width: 100%;
+  height: auto;
+  max-height: 400px;
+  object-fit: contain;
+  border-bottom: 1px solid #ccc;
+}
+#typed-text {
+  font-size: 3rem; /* katta shrift */
+  font-weight: 700;
+  color: white;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.4); /* ozgina soya */
+}
+
+@media (max-width: 600px) {
+  #typed-text {
+    font-size: 2rem;
+  }
+}
+
+/* Mobil versiya uchun */
+@media screen and (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero {
+    padding: 40px 10px;
+    text-align: center;
+  }
+
+  .hero-text h1 {
+    font-size: 24px;
+  }
+
+  .hero-text p {
+    font-size: 16px;
+  }
+
+  .cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 10px;
+  }
+
+  .card {
+    width: 90%;
+    max-width: 400px;
+  }
+
+  #about h4,
+  #reviews h4,
+  #contact form,
+  #orders {
+    padding: 0 10px;
+  }
+
+  form input,
+  form textarea,
+  form button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 15px;
+  }
+}
+#location {
+  padding: 40px 20px;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+#location h1 {
+  margin-bottom: 20px;
+  color: #00ffe1; /* zamonaviy ko‘k-yashil rang */
+}
+
+.map-container {
+  max-width: 800px;
+  margin: 0 auto;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Buyurtma tugmasi uchun */
+.card-content button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #00ffe1, #00b3b3);
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.card-content button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #00b3b3, #00ffe1);
+}
+
+/* Ro‘yxatdan o‘tishga undovchi link */
+.card-content p a {
+  color: #00ffe1;
+  font-weight: bold;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: 0.3s;
+}
+
+.card-content p a:hover {
+  border-color: #00ffe1;
+}
+@media (max-width: 768px) {
+  .cards {
+    justify-content: center;
+  }
+}
+@media (max-width: 992px) {
+  .card {
+    flex: 1 1 calc(50% - 20px); /* Tablet holatda 2ta qatorga */
+  }
+}
+
+@media (max-width: 576px) {
+  .card {
+    flex: 1 1 100%; /* Telefon holatda to‘liq eni egallaydi */
+  }
+}
+
+
+/* Faqat singlepage.html uchun mahsulot sahifasi */
+#product-detail {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+  min-height: 80vh;
+}
+
+#product-detail .card {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  background-color: #1a1a1a;
+  color: white;
+  border-radius: 20px;
+  overflow: hidden;
+  max-width: 1000px;
+  width: 100%;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+#product-detail .card:hover {
+  transform: translateY(-5px);
+}
+
+#product-detail .card img {
+  width: 400px;
+  height: 100%;
+  object-fit: cover;
+  border-right: 2px solid #333;
+}
+
+#product-detail .card-content {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+
+#product-detail .card-content h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+#product-detail .card-content p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+#product-detail .card-content button {
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: bold;
+  background: linear-gradient(to right, #00ffc3, #00b5ff);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#product-detail .card-content button:hover {
+  background: linear-gradient(to right, #00b5ff, #00ffc3);
+  transform: scale(1.05);
+}
+
+
+.card-content .stars {
+  color: gold;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+
+
+#achievements {
+  background: rgba(0, 0, 0, 0.5);
+  color: #00ffc3;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+#achievements h1 {
+  font-size: 36px;
+  margin-bottom: 40px;
+  color: #ffffff;
+}
+
+.achievement-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 30px;
+}
+
+.achievement {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 16px;
+  width: 220px;
+  box-shadow: 0 4px 20px rgba(0, 255, 200, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.achievement:hover {
+  transform: translateY(-8px);
+}
+
+.achievement h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #00e0ff;
+}
+
+.achievement p {
+  font-size: 16px;
+  color: #ccc;
+}
+
+.counter {
+  font-weight: bold;
+}
+
+
+.app-section {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+.app-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 1200px;
+  gap: 40px;
+}
+
+.app-image img {
+  width: 420px;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.9);
+}
+
+.app-text {
+  max-width: 500px;
+}
+
+.app-text h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.app-text p {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.store-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.store-links img {
+  height: 220px;
+  transition: transform 0.3s ease;
+    mix-blend-mode: multiply;
+}
+
+.store-links img:hover {
+  transform: scale(1.1);
+}
+
+.store-links .qr {
+  height: 90px;
+}
+.section-divider {
+  height: 6px;
+  width: 120px;
+  margin: 40px auto;
+  background: linear-gradient(to right, #00ffc3, #00b5ff);
+  border-radius: 10px;
+  opacity: 0.6;
+  animation: fadeIn 1s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 0.6;
+    transform: scaleX(1);
+  }
+}
+/* Har bir sectionga fonni butunlay o'z ichiga olsin deb beriladi */
+section {
+  position: relative;
+  z-index: 1;
+  background-color: rgba(0, 0, 0, 0.5); /* Sayting foni qaysi bo‘lsa shu */
+  padding-bottom: 60px; /* Pastga joy qoldiramiz */
+}
+
+/* Divider o'ziga hos ko‘rinishda, fonni buzmaydi */
+.section-divider {
+  height: 5px;
+  width: 500px;
+  margin: 40px auto 0 auto;
+  background: linear-gradient(to right, #00ffc3, #00b5ff);
+  border-radius: 10px;
+  opacity: 0.8;
+  z-index: 2;
+}
+
+
+
+
+
+
+
+
+
+@media (max-width: 768px) {
+  /* Navbar */
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 20px;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .nav-links li {
+    width: 100%;
+  }
+
+  .nav-links a {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+  }
+
+  /* Hero */
+  .hero-text {
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .hero-text h1 {
+    font-size: 28px;
+  }
+
+  .hero-text p {
+    font-size: 16px;
+  }
+
+  /* Cards container mobilga silliq scroll va 1ta karta */
+  .cards {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .card {
+    min-width: 280px;
+    max-width: 90%;
+    height: auto;
+    scroll-snap-align: center;
+  }
+
+  .card img {
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .card-content h3 {
+    font-size: 18px;
+  }
+
+  .card-content p {
+    font-size: 14px;
+  }
+
+  /* Contact form */
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+  }
+
+  input, textarea, button {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  /* Footer */
+  footer {
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  /* Divider markazda kichikroq bo‘lib turadi */
+  .section-divider {
+    width: 80px;
+    margin: 30px auto 0 auto;
+  }
+}

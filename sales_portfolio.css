@@ -1,0 +1,416 @@
+/* General Body and HTML Reset */
+:root {
+    --primary-color: #007bff; /* A vibrant blue for accents */
+    --secondary-color: #6c757d; /* Muted grey for descriptions */
+    --text-color: #343a40; /* Dark text for readability */
+    --light-text-color: #f8f9fa; /* Light text for dark backgrounds */
+    --background-light: #f4f7f6; /* Light background for sections */
+    --background-dark: #2c3e50; /* Dark background for footer/navbar/night team */
+    --card-background: #ffffff; /* White background for cards */
+    --button-primary: #007bff;
+    --button-primary-hover: #0056b3;
+    --border-radius-lg: 1rem;
+    --border-radius-md: 0.75rem;
+    --box-shadow-light: 0 4px 15px rgba(0, 0, 0, 0.08);
+    --box-shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--background-light);
+    overflow-x: hidden; /* Prevent horizontal scroll due to AOS */
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Full-screen background image / overlay */
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(230, 245, 255, 0.8), rgba(200, 230, 255, 0.8)); /* Light gradient overlay */
+    z-index: -1;
+}
+
+/* Utility Classes */
+.container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.mx-auto { margin-left: auto; margin-right: auto; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+.py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+.py-20 { padding-top: 5rem; padding-bottom: 5rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-8 { margin-bottom: 2rem; }
+.mb-12 { margin-bottom: 3rem; }
+.mt-4 { margin-top: 1rem; }
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+.flex { display: flex; }
+.justify-between { justify-content: space-between; }
+.items-center { align-items: center; }
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.md\:grid-cols-2 { /* Defined in media query */ }
+.gap-8 { gap: 2rem; }
+.bg-light { background-color: var(--background-light); }
+.bg-dark { background-color: var(--background-dark); color: var(--light-text-color); }
+.reverse-layout { flex-direction: row-reverse; } /* For swapping image/text on certain sections */
+
+
+/* Header Styling */
+.header {
+    background-color: var(--background-dark);
+    color: var(--light-text-color);
+    box-shadow: var(--box-shadow-medium);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-brand {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--light-text-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.header-brand:hover {
+    color: var(--primary-color);
+}
+
+.header-nav {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.nav-item {
+    color: var(--light-text-color);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.05rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius-md);
+    transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+    color: var(--primary-color);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-button {
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.nav-button:hover {
+    background-color: var(--button-primary-hover);
+    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(255,255,255,0.7) 0%, rgba(244,247,246,0.9) 100%);
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    font-weight: 400;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.text-gradient {
+    background: linear-gradient(45deg, var(--primary-color), #20c997); /* Teal to Green */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* General Section Styling */
+.content-section, .team-section, .achievements-section, .cta-section {
+    padding: 4rem 0;
+    position: relative;
+    z-index: 1;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    position: relative;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), #20c997);
+    border-radius: 2px;
+}
+/* Adjusting for left/right aligned titles */
+.section-title.text-left::after {
+    left: 0;
+    transform: translateX(0);
+}
+.section-title.text-right::after {
+    right: 0;
+    left: auto;
+    transform: translateX(0);
+}
+
+
+.section-description {
+    font-size: 1.1rem;
+    color: var(--secondary-color);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Team Section */
+.team-section {
+    padding: 5rem 0;
+}
+.team-section.bg-dark .section-title,
+.team-section.bg-dark .team-description {
+    color: var(--light-text-color);
+}
+.team-section.bg-dark .section-title::after {
+    background: linear-gradient(90deg, #20c997, var(--primary-color));
+}
+
+.team-image-container {
+    padding: 1rem;
+    background-color: var(--card-background);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--box-shadow-medium);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.team-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--border-radius-md);
+    transition: transform 0.3s ease;
+}
+.team-image:hover {
+    transform: scale(1.03);
+}
+
+.team-content {
+    padding: 1rem;
+}
+.team-description {
+    font-size: 1rem;
+    color: var(--secondary-color);
+}
+.team-section.bg-dark .team-description {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+
+/* Achievements Section */
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 3rem;
+}
+
+.achievement-card {
+    background-color: var(--card-background);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--box-shadow-light);
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.achievement-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--box-shadow-medium);
+}
+
+.achievement-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.achievement-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.achievement-text {
+    font-size: 1.1rem;
+    color: var(--text-color);
+}
+
+/* Call to Action Section */
+.cta-section {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #20c997 100%);
+    color: var(--light-text-color);
+    padding: 6rem 0;
+    text-align: center;
+}
+.cta-section .section-title {
+    color: var(--light-text-color);
+}
+.cta-section .section-title::after {
+    background: var(--light-text-color); /* White underline */
+}
+.cta-section .section-description {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.cta-button {
+    background-color: var(--light-text-color);
+    color: var(--primary-color);
+    padding: 1.2rem 2.5rem;
+    border-radius: var(--border-radius-lg);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+.cta-button:hover {
+    background-color: #e0e0e0;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Footer */
+.footer {
+    background-color: var(--background-dark);
+    color: var(--light-text-color);
+    padding: 2rem 0;
+    border-top: 5px solid var(--primary-color);
+}
+
+.social-links .social-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--light-text-color);
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 1.1rem;
+    margin: 0 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.social-links .social-icon:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-nav {
+        display: none; /* Hide navigation on small screens */
+    }
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+    .section-title {
+        font-size: 2rem;
+        text-align: center; /* Center titles on mobile */
+    }
+    .section-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .team-section .container {
+        grid-template-columns: 1fr;
+    }
+    .team-content, .team-image-container {
+        text-align: center;
+    }
+    .team-content .section-title,
+    .team-content .section-title::after {
+        text-align: center;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .reverse-layout {
+        flex-direction: column; /* Stack vertically on mobile */
+    }
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 769px) {
+    .md\:grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .reverse-layout {
+        flex-direction: row-reverse; /* For swapping image/text on certain sections */
+    }
+}

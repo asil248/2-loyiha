@@ -1,0 +1,217 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avto salon.uz</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="logo" style="cursor:pointer" onclick="goHome()">Do'kon.uz</div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">Biz haqimizda</a></li>
+      <li><a href="#reviews">Sharhlar</a></li>
+      <li><a href="#contact">Biz bilan bog'lanish</a></li>
+      <li><a href="register.html" id="registerLink">Ro'yhatdan o'tish</a></li>
+      <li><a href="order.html" id="orderBtn" style="display:none">Buyurtmalarim</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-text">
+      <h1><span id="typed-text"></span></h1>
+      <p>Sizning hamma narsani o‘z ichiga olgan zamonaviy xarid qilish saytingiz</p>
+    </div>
+  </header>
+
+  <section class="cards" id="cards">
+    <!-- Cards dynamically loaded -->
+    
+  </section>
+
+  <section id="about">
+    <h1>Biz haqimizda</h1>
+    <h4>Do'kon.uz — bu zamonaviy onlayn do‘kon bo‘lib, sizga tez, qulay va ishonchli xarid tajribasini taqdim etadi.
+      Bizning maqsadimiz — har bir foydalanuvchiga sifatli mahsulotlarni eng yaxshi narxlarda taklif qilish va ularning
+      ehtiyojlarini onlayn tarzda qondirishdir.
+      Siz bu yerda telefonlardan tortib, quloqchinlar, smart watch va zamonaviy texnologiyalargacha hammasini topasiz.
+      Yagona maqsadimiz — sizga xizmat qilish va sizni rozi qilish.</h4>
+      <div class="section-divider"></div>
+  </section>
+
+  <section id="reviews">
+    <h1>Mijozlar fikri</h1>
+    <div class="reviews">
+      <h4>"Ajoyib xizmat va ajoyib mahsulotlar!" - Laylo</h4>
+      <h4>"Tezkor yetkazib berish va mijozlarni qo‘llab-quvvatlash xizmati." - Islom</h4>
+    </div>
+    <div class="section-divider"></div>
+  </section>
+
+  <section id="achievements">
+    <h1>🎖 Bizning yutuqlarimiz</h1>
+    <div class="achievement-cards">
+      <div class="achievement" data-aos="zoom-in">
+        <h2><span class="counter" data-target="574">574</span>+</h2>
+        <p>Baxtli mijozlar</p>
+      </div>
+      <div class="achievement" data-aos="zoom-in" data-aos-delay="100">
+        <h2><span class="counter" data-target="723">723</span>+</h2>
+        <p>Yetkazib berilgan buyurtmalar</p>
+      </div>
+      <div class="achievement" data-aos="zoom-in" data-aos-delay="200">
+        <h2><span class="counter" data-target="47">47</span>+</h2>
+        <p>Hamkor kompaniyalar</p>
+      </div>
+      <div class="achievement" data-aos="zoom-in" data-aos-delay="300">
+        <h2><span class="counter" data-target="97">97</span>%</h2>
+        <p>Mijozlar mamnunligi</p>
+      </div>
+    </div>
+    <div class="section-divider"></div>
+  </section>
+
+
+  <section id="contact">
+    <h1>Biz bilan bog'laning</h1>
+    <form>
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit">Saqlash</button>
+    </form>
+    <div class="section-divider"></div>
+  </section>
+  <!-- index.html dagi "Biz bilan bog'laning" bo'limining pastiga qo‘sh -->
+  <section id="location">
+    <h1>Bizning manzil</h1>
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d47968.87282047034!2d65.3659722!3d40.1038879!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f4cd07a4b8da73f%3A0x7b646d6acbc7a0a9!2sNavoiy%2C%20Uzbekistan!5e0!3m2!1sen!2s!4v1691515257235!5m2!1sen!2s"
+        width="100%" height="300" style="border:0; border-radius: 12px;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    <div class="section-divider"></div>
+  </section>
+
+<section class="app-section">
+  <div class="app-content">
+    <div class="app-image">
+      
+    </div>
+    <div class="app-text">
+      <h2>Bizni ilovamizni yuklab oling</h2>
+      <p>Kun davomida kerak bo‘ladigan barcha mahsulotlar bizning ilovamizda jamlangan.</p>
+      <div class="store-links">
+        <a href="#"><img src="./app-store-google-play-removebg-preview.png" alt="Google Play" /></a>
+        <!-- <a href="#"><img src="./app and.jpg" alt="App Store" /></a> -->
+        <a href="#"><img src="./qr.png" alt="QR Code" class="qr" /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+  <footer>
+    <p>&copy; 2025 Do'kon.uz. Barcha huquqlar himoyalangan.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    const user = JSON.parse(localStorage.getItem("user"));
+    const navLinks = document.getElementById("navLinks");
+    const orderBtn = document.getElementById("orderBtn");
+    const registerLink = document.getElementById("registerLink");
+
+    if (user) {
+      orderBtn.style.display = "inline";
+      registerLink.style.display = "none";
+
+      const logoutLi = document.createElement("li");
+      const logoutLink = document.createElement("a");
+      logoutLink.href = "#";
+      logoutLink.textContent = "Logout";
+      logoutLink.onclick = () => {
+        localStorage.removeItem("user");
+        alert("Hisobdan chiqdingiz.");
+        location.reload();
+      };
+      logoutLi.appendChild(logoutLink);
+      navLinks.appendChild(logoutLi);
+    }
+  </script>
+  <script src="db.js"></script>
+  <script src="script.js"></script>
+  <script src="singlepage.js"></script>
+  <!-- Typed.js kutubxonasi -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+  <!-- Typed.js funksiyasi -->
+  <script>
+    var typed = new Typed("#typed-text", {
+      strings: [
+        "🛒 Avto salon xush kelibsiz! 📦",
+        "✨ Eng yaxshi mashinalar 🎯",
+      ],
+      typeSpeed: 35,
+      backSpeed: 20,
+      backDelay: 1000,
+      loop: true
+    });
+  </script>
+  <script>
+    function goHome() {
+      window.location.href = "index.html";
+      window.location.reload(); // Sahifani F5 bosilgandek yangilaydi
+    }
+
+  </script>
+  <script>
+    function animateCounters() {
+      const counters = document.querySelectorAll(".counter");
+      counters.forEach(counter => {
+        const target = +counter.getAttribute("data-target");
+        let count = 0;
+
+        const updateCounter = () => {
+          const increment = Math.max(1, Math.floor(target / 100));
+          if (count < target) {
+            count += increment;
+            counter.innerText = count > target ? target : count;
+            requestAnimationFrame(updateCounter);
+          } else {
+            counter.innerText = target;
+          }
+        };
+
+        updateCounter();
+      });
+    }
+
+    let started = false;
+    window.addEventListener("scroll", () => {
+      const achievementsSection = document.querySelector("#achievements");
+      if (!achievementsSection) return;
+
+      const position = achievementsSection.getBoundingClientRect().top;
+      if (position < window.innerHeight && !started) {
+        animateCounters();
+        started = true;
+      }
+    });
+  </script>
+
+</body>
+
+</html>
